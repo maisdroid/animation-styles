@@ -11,14 +11,16 @@ Everything is drawn in code: SVG with filters, or a `<canvas>` painted each fram
 
 The project lives in this skill's folder (the folder holding this file, called `<skill>` below). Run commands from there.
 
+For Codex, use the checkout's [AGENTS.md](AGENTS.md) as the entry point and follow the [Codex Cloud guide](CODEX.md) for setup, rendering and delivery.
+
 ## 0. First time in a session
-1. `cd <skill>` and check `node_modules/` exists. If not, run `npm install` (about a minute, needs Node 18+).
+1. `cd <skill>` and check `node_modules/` exists. If needed, run `npm ci` (Node 18+).
 2. `npm run list` prints all 39 styles with their number, slug and a one-line look.
-3. The first render downloads a headless Chrome once (about 100 MB). It needs internet.
+3. In Codex Cloud, set `ANIMATION_STYLES_BROWSER=/usr/bin/chromium` to use the installed browser. On other machines, Remotion can download a compatible browser on first use. The render uses the local fonts in `public/fonts/`.
 
 ## The usual request: "make a 5-second video of <idea> in <style> style"
 This is the main job (and the prompt on the post that sends people here). Do it end to end without stopping for questions unless the idea is unclear:
-1. **Work folder:** use `animation-films/` inside the user's current working folder. If it doesn't exist, create it from that folder with `node <skill>/scripts/new-project.mjs animation-films`, then `cd animation-films && npm install` (fast after the first time). If it exists (a follow-up), reuse it as it is.
+1. **Work folder:** use `animation-films/` inside the user's current working folder. If it doesn't exist, create it from that folder with `node <skill>/scripts/new-project.mjs animation-films`, then `cd animation-films && npm ci`. If it exists (a follow-up), reuse it as it is.
 2. **Pick the style** from the request (section 1). No style named? Suggest three that suit the idea and ask.
 3. **Plan the story** on the six beats (section 3) in a short table. Show it in one message and carry on; don't wait unless something is ambiguous.
 4. **Shapes first:** put the user's objects (the actor, the container, what flows, what rises) in `src/films/<idea>-shapes.ts` as SVG paths in the same coordinates as `P` in `story.ts`, with the beat table as a comment at the top. Every style version of this idea imports from this one file.
@@ -80,7 +82,7 @@ The story is fixed in `src/story.ts`. Keep its timing and change what is drawn. 
 | Data upload (abstract or info styles) | a cloud | packets travel along `stream` | a bar or gauge fills with `level` | a tick mark rises |
 
 **Then build it:**
-1. Work in a separate project so the installed skill stays clean: by default `animation-films/` in the user's current folder (see "The usual request" above), created with `node <skill>/scripts/new-project.mjs <folder>` and then `npm install` inside it. Never build the user's films inside `<skill>` itself.
+1. Work in a separate project so the installed skill stays clean: by default `animation-films/` in the user's current folder (see "The usual request" above), created with `node <skill>/scripts/new-project.mjs <folder>` and then `npm ci` inside it. Never build the user's films inside `<skill>` itself.
 2. Copy the chosen style's component from its file (see `src/catalog.ts`) into `src/films/<film-name>.tsx`, together with the helpers it imports. Never edit the 39 originals in place: they are the reference.
 3. Replace the shapes, not the timing: swap the kettle and cup paths for the user's objects (keep them about the same size and position: cup centred at x 540, rim at y ≈ 800; actor at rest around (796, 324) with its "spout" at the local point (−251, −62)), recolour the liquid, change what rises. Keep the style's own materials, palette logic, filters, texture and motion character (stepped on twos or threes for hand-made media, smooth for digital, flicker for film).
 4. If the style shows words (listed in the catalog's `text` field: 51, 52, 64, 70, 71, 84 and 85 show words), rewrite them for the new story: short, plain English, only about the story.
@@ -88,7 +90,7 @@ The story is fixed in `src/story.ts`. Keep its timing and change what is drawn. 
 
 **A longer or different story** (more beats, two actors, a camera move): write a new story file next to `story.ts` (for example `src/films/my-story.ts`) with its own `storyAt(f)` that returns every value the drawing needs, list the new beats in a table at its top, set `durationInFrames` on the film, and keep the rule "the story file owns all timing, the style file owns all looks". Quantise frames (`Math.floor(f / 2) * 2`) only where the style is meant to look hand-made.
 
-Rules for the code: deterministic only (no `Math.random()`, no `Date`; use seeded functions of the frame or index), unique filter and clipPath ids, fonts only via `@remotion/google-fonts/<Font>` with `loadFont()` at module level, and nothing installed beyond `package.json`.
+Keep the drawing deterministic. Use seeded functions of the frame or index, unique filter and clipPath IDs, and the local fonts registered in `src/fonts.ts`. Use the dependencies declared in `package.json`.
 
 ## 4. Render
 | Need | Command |
@@ -128,6 +130,7 @@ Finally watch the preview MP4 once end to end, then render the final.
 | `src/catalog.ts` | The 39 styles: number, id, name, family, look, on-screen words, file, component |
 | `src/styles/<family>/` | The drawing code, grouped by technique |
 | `src/films/` | The user's own films |
+| `src/fonts.ts`, `public/fonts/` | Font registration, local WOFF2 files and their licenses |
 | `src/Root.tsx`, `src/index.ts` | Registers every style and film as a Remotion composition |
 | `scripts/render.mjs` | `npm run list` / `npm run render` |
 | `scripts/new-project.mjs` | `npm run new -- <folder>` copies the code to a fresh project |
