@@ -1,12 +1,10 @@
 // 84 Hologram HUD: a true lathe-built wireframe kettle and cup with spinning meridians, inside a cyan sci-fi instrument panel.
-import { loadFont } from "@remotion/google-fonts/ShareTechMono";
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
+import { shareTechMono as fontFamily } from "../../fonts";
 import { region } from "../../kit";
 import { H, W, steamPath, storyAt } from "../../story";
 import { hash } from "./core";
-
-const { fontFamily } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
 const CY = "#49e8ff";
 const DIM = "#1b89a6";

@@ -1,12 +1,10 @@
 // 85 Circuit board: a macro view of a green PCB. The kettle is a shaped package, the pour is current on a routed trace, the kulhad is a charging component.
-import { loadFont } from "@remotion/google-fonts/ShareTechMono";
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
+import { shareTechMono as fontFamily } from "../../fonts";
 import { region } from "../../kit";
 import { H, KNOB, P, W, steamPath, storyAt } from "../../story";
 import { hash } from "./core";
-
-const { fontFamily } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
 const clampOpt = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const GOLD = "#d9b25a";

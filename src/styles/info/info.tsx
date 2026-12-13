@@ -1,13 +1,10 @@
-import { loadFont as loadLilita } from "@remotion/google-fonts/LilitaOne";
-import { loadFont as loadStix } from "@remotion/google-fonts/STIXTwoText";
 import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { lilitaOne as LILITA, stixTwoText as STIX } from "../../fonts";
 import { Paper, Stage, region } from "../../kit";
 import { DUR, H, KNOB, P, W, steamPath, storyAt } from "../../story";
 import { cl, pourD, pourSeg, rnd } from "./shared";
 
-const { fontFamily: LILITA } = loadLilita("normal", { weights: ["400"], subsets: ["latin"] });
-const { fontFamily: STIX } = loadStix("italic", { weights: ["400"], subsets: ["latin", "greek"] });
 const ease = Easing.inOut(Easing.cubic);
 
 /* ---------- 51 Sticker explainer: die-cut vinyl slapped onto a blue lid ---------- */

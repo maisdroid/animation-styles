@@ -1,14 +1,9 @@
 // Group d: typographic, graphic-design and early-cinema styles. One story, twelve languages.
-import { loadFont as loadAlfa } from "@remotion/google-fonts/AlfaSlabOne";
-import { loadFont as loadLimelight } from "@remotion/google-fonts/Limelight";
-import { loadFont as loadOswald } from "@remotion/google-fonts/Oswald";
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { alfaSlabOne as FONT_ALFA, limelight as FONT_LIME, oswald as FONT_OSWALD } from "../../fonts";
 import { Stage, region } from "../../kit";
 import { H, KNOB, P, W, rot, steamPath, storyAt } from "../../story";
-const FONT_LIME = loadLimelight("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
-const FONT_OSWALD = loadOswald("normal", { weights: ["700"], subsets: ["latin"] }).fontFamily;
-const FONT_ALFA = loadAlfa("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
 type S = ReturnType<typeof storyAt>;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
